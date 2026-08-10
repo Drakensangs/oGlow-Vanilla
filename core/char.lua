@@ -81,3 +81,50 @@ oGlow:RegisterRefresh(function()
 	if oGlow.preventCharacter then return end
 	if CharacterFrame:IsShown() then update() end
 end)
+
+-- EquipmentManager compatibility
+do
+	local function HookEquipmentManager()
+		local flyout = getglobal("STEqMgrFlyout")
+		if not flyout then return end
+
+		local origShow = flyout.Show
+		flyout.Show = function(self)
+			origShow(self)
+			if oGlow.preventCharacter then return end
+			local buttons = self.buttons
+			if not buttons then return end
+			for _, btn in ipairs(buttons) do
+				if btn.bc then btn.bc:Hide() end
+			end
+			for _, btn in ipairs(buttons) do
+				if btn:IsShown() and not btn.specialAction then
+					local link
+					if btn.bag then
+						link = GetContainerItemLink(btn.bag, btn.slot)
+					elseif btn.invSlot then
+						link = GetInventoryItemLink("player", btn.invSlot)
+					end
+					if link then
+						oGlow(btn, getQuality(link))
+					end
+				end
+			end
+		end
+	end
+
+	local emFrame = CreateFrame("Frame")
+	emFrame:RegisterEvent("VARIABLES_LOADED")
+	emFrame:SetScript("OnEvent", function()
+		if event ~= "VARIABLES_LOADED" then return end
+		emFrame:UnregisterEvent("VARIABLES_LOADED")
+		if not IsAddOnLoaded("EquipmentManager") then return end
+		local loginWait = CreateFrame("Frame")
+		loginWait:RegisterEvent("PLAYER_LOGIN")
+		loginWait:SetScript("OnEvent", function()
+			if event ~= "PLAYER_LOGIN" then return end
+			HookEquipmentManager()
+			loginWait:UnregisterEvent("PLAYER_LOGIN")
+		end)
+	end)
+end
