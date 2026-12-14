@@ -35,3 +35,5 @@ Vanilla 1.12.1 version: Drakensangs
 <img width="523" height="647" alt="oglowoptions" src="https://github.com/user-attachments/assets/9fda5308-05c1-4da5-b9f2-d9572aa1b95b" />
 <img width="282" height="360" alt="oGlow custom colors" src="https://github.com/user-attachments/assets/41f53d07-939d-40bd-8d03-c229760b1fe1" />
 <img width="1090" height="712" alt="oglowmail" src="https://github.com/user-attachments/assets/80000e7d-71c9-46fd-9668-b3c8ef37ad63" />
+<img width="528" height="699" alt="oglowquestframe" src="https://github.com/user-attachments/assets/99b66aff-32ae-45c4-8989-ebe175c4771c" />
+
