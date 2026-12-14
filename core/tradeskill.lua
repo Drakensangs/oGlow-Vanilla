@@ -91,7 +91,8 @@ local function capiQuality(itemLink)
 	if q then return q end
 	-- itemLink may be a raw "item:ID:0:0:0" string without color encoding;
 	-- extract the ID and ask GetItemInfo for the quality directly.
-	local itemID = tonumber(string.match(itemLink, "item:(%d+)"))
+	local _, _, itemID = string.find(itemLink, "item:(%d+)")
+	itemID = tonumber(itemID)
 	if itemID then
 		local _, _, quality = GetItemInfo(itemID)
 		return quality
@@ -121,6 +122,9 @@ local function capiUpdate(f)
 		end
 	end
 end
+
+-- Only active when ClassicAPI is installed
+if not hooksecurefunc then return end
 
 hooksecurefunc("SetItemRef", function(link)
 	if type(link) ~= "string" or string.sub(link, 1, 6) ~= "trade:" then return end

@@ -2,11 +2,11 @@ local _G = getfenv(0)
 local oGlow = oGlow
 
 local colorToQuality = {
-	["157157157"] = 0,  -- Poor:      9d9d9d
-	["255255255"] = 1,  -- Common:    ffffff
+	["157157157"] = 0,  -- Poor:	  9d9d9d
+	["255255255"] = 1,  -- Common:	  ffffff
 	["030255000"] = 2,  -- Uncommon:  1eff00
-	["000112221"] = 3,  -- Rare:      0070dd
-	["163053238"] = 4,  -- Epic:      a335ee
+	["000112221"] = 3,  -- Rare:	  0070dd
+	["163053238"] = 4,  -- Epic:	  a335ee
 	["255128000"] = 5,  -- Legendary: ff8000
 	["230204128"] = 6,  -- Artifact:  e6cc80
 }

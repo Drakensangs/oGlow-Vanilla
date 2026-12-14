@@ -99,7 +99,7 @@ oGlow = setmetatable({
 function getQuality(link)
 	if not link then return end
 	local _, _, qColor = string.find(link, "|cff(%x*)|")
-	if     qColor == "9d9d9d" then return 0
+	if	   qColor == "9d9d9d" then return 0
 	elseif qColor == "ffffff" then return 1
 	elseif qColor == "1eff00" then return 2
 	elseif qColor == "0070dd" then return 3
@@ -115,6 +115,6 @@ function oGlowPrint(text)
 end
 
 -- Expose internals for options.lua.
-oGlow.colorTable    = colorTable
+oGlow.colorTable	= colorTable
 oGlow.colorDefaults = colorDefaults
-oGlow.getColor      = getColor
+oGlow.getColor		= getColor

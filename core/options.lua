@@ -4,16 +4,17 @@
 
 local PIPES = {
 	{ key = "Character",  label = "Character frame"  },
-	{ key = "Inspect",    label = "Inspect frame"    },
-	{ key = "Bags",       label = "Bag frames"       },
-	{ key = "Bank",       label = "Bank frame"       },
-	{ key = "Keyring",    label = "Keyring frame"    },
-	{ key = "Merchant",   label = "Merchant frame"   },
-	{ key = "Trade",      label = "Trade frame"      },
+	{ key = "Inspect",	  label = "Inspect frame"	 },
+	{ key = "Bags",		  label = "Bag frames"		 },
+	{ key = "Bank",		  label = "Bank frame"		 },
+	{ key = "Keyring",	  label = "Keyring frame"	 },
+	{ key = "Merchant",   label = "Merchant frame"	 },
+	{ key = "Trade",	  label = "Trade frame"		 },
 	{ key = "Tradeskill", label = "Tradeskill frame" },
-	{ key = "Craft",      label = "Craft frame"      },
-	{ key = "Loot",       label = "Loot frame"       },
-	{ key = "Mail",       label = "Mail frame"       },
+	{ key = "Craft",	  label = "Craft frame"		 },
+	{ key = "Loot",		  label = "Loot frame"		 },
+	{ key = "Mail",		  label = "Mail frame"		 },
+	{ key = "Quest",	  label = "Quest frames"	 },
 }
 
 -- Quality IDs and labels for the color section and dropdown.
@@ -60,7 +61,7 @@ end
 -- Layout
 local MENU_W  = 340
 local ROW_H   = 24
-local PAD     = 16
+local PAD	  = 16
 
 -- Menu frame
 local menuFrame = CreateFrame("Frame", "oGlowOptionsFrame", UIParent)
@@ -113,8 +114,8 @@ local checkboxes = {}
 for i = 1, table.getn(PIPES) do
 	local pKey   = PIPES[i].key
 	local pLabel = PIPES[i].label
-	local col    = math.mod(i - 1, 2)
-	local row    = math.floor((i - 1) / 2)
+	local col	 = math.mod(i - 1, 2)
+	local row	 = math.floor((i - 1) / 2)
 	local yOff = curY - row * ROW_H
 
 	local cb = CreateFrame("CheckButton", "oGlowOpt_CB_" .. pKey, menuFrame)
@@ -160,7 +161,7 @@ curY = curY - 8
 makeHeader("Show borders from quality:")
 
 local threshDropdown = CreateFrame("Button", "oGlowThreshDropdown", menuFrame,
-                                   "UIDropDownMenuTemplate")
+								   "UIDropDownMenuTemplate")
 threshDropdown:SetPoint("TOPLEFT", menuFrame, "TOPLEFT", 87, curY + 4)
 
 local function threshDropdown_OnClick()
@@ -178,7 +179,7 @@ local function threshDropdown_Init()
 		r, g, b = r or 1, g or 1, b or 1
 		local hex = string.format("%02x%02x%02x",
 			math.floor(r * 255), math.floor(g * 255), math.floor(b * 255))
-		local info    = {}
+		local info	  = {}
 		info.text  = "|cff" .. hex .. qlbl .. "|r"
 		info.value = qid
 		info.func  = threshDropdown_OnClick
@@ -238,7 +239,7 @@ for i = 1, table.getn(QUALITY_IDS) do
 	resetBtn:SetHighlightTexture("Interface\\Buttons\\UI-Panel-MinimizeButton-Highlight")
 
 	local swatchRef = swatch
-	local lblRef    = lbl
+	local lblRef	= lbl
 
 	swatch:SetScript("OnClick", function() openColorPicker(qid, swatchRef, lblRef) end)
 
@@ -307,12 +308,12 @@ openColorPicker = function(qid, swatchBtn, lblFs)
 	local r, g, b = oGlow.getColor(qid)
 	r, g, b = r or 1, g or 1, b or 1
 
-	colorPickerContext.quality       = qid
-	colorPickerContext.swatch        = swatchBtn
-	colorPickerContext.label         = lblFs
+	colorPickerContext.quality		 = qid
+	colorPickerContext.swatch		 = swatchBtn
+	colorPickerContext.label		 = lblFs
 	colorPickerContext.previousColor = {r, g, b}
 
-	ColorPickerFrame.func        = onColorPickerOk
+	ColorPickerFrame.func		 = onColorPickerOk
 	ColorPickerFrame.cancelFunc  = onColorPickerCancel
 	ColorPickerFrame.opacityFunc = nil
 
@@ -360,7 +361,7 @@ initFrame:SetScript("OnEvent", function()
 			oGlowDB = defaultDB()
 		else
 			if not oGlowDB.DisabledPipes then oGlowDB.DisabledPipes = {} end
-			if not oGlowDB.Colors        then oGlowDB.Colors        = {} end
+			if not oGlowDB.Colors		 then oGlowDB.Colors		= {} end
 			if oGlowDB.threshold == nil  then oGlowDB.threshold = 1   end
 		end
 		applySavedColors()
