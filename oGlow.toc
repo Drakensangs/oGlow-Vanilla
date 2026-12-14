@@ -4,7 +4,7 @@
 ## Version: 1.19
 ## IconTexture: Interface\Icons\Inv_enchant_shardglowingsmall
 ## Notes: Make your shiny items... glow in the dark! /oglow for options.
-## OptionalDeps: ClassicAPI
+## OptionalDeps: !!!ClassicAPI
 ## SavedVariables: oGlowDB
 
 core\glow.lua
